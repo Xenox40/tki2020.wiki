@@ -1,5 +1,76 @@
 # Teoria C++ do pierwszych zajęć #
 
+## Optymalizacja operacji wejścia-wyjścia ##
+
+### Ten fragment ma pomóc zrozumieć wam co robią te 'magiczne' linijki, które przyspieszają wasze rozwiązania. ###
+
+Ponieważ operacja wyświetlania rzeczy w konsoli trwa stosukowo długo, stosuje się buforowanie. Rzeczy do wyświetlenia czekają aż się ich trochę uzbiera i potem wyświetla się je wszystkie na raz. Aby wymusić wyświetlenie tego co jest z buforze stosuje się `cout.flush()` lub `endl`, który go wywołuje. Stąd wychodzą pułapki przy debugowaniu:
+* czasami się zastanawiamy czemu się coś nie wyświetla, a być może problem jest gdzieś dalej, a nasz tekst czeka w buforze. Potem program się wywala i nie bufor nie zdąży się opróżnić. Wszystkie 'debugi' warto kończyć `endl`
+* czasem przez losowe momenty wypisywania miesza nam się to co wpisujemy z tym co nasz program wypisuje
+
+---
+
+Poniższa linijka wyłącza synchronizacje między strumieniami z C++ (iostream - cout, cin) a z C (stdio - scanf, printf). Po jej zastosowaniu nie należy korzystać z cstdio oraz nie korzystać z iostream z wielu wątków jednocześnie.
+
+```c++
+ios::sync_with_stdio(false);
+```
+
+>By default, all eight standard C++ streams are synchronized with their respective C streams.
+
+>In practice, this means that the C++ and the C streams use the same buffer, and therefore, can be mixed freely. In addition, synchronized C++ streams are guaranteed to be thread-safe (individual characters output from multiple threads may interleave, but no data races occur)
+
+>If the synchronization is turned off, the C++ standard streams are allowed to buffer their I/O independently, which may be considerably faster in some cases.
+
+>It is implementation-defined if this function has any effect if called after some I/O occurred on the standard stream. 
+[Źródło](https://en.cppreference.com/w/cpp/io/ios_base/sync_with_stdio)
+
+---
+
+Ponieważ `endl` prócz znaku końca linii wywołuje `cout.flush()`, zalecam stosować `'\n'`.
+
+> Inserts a newline character into the output sequence os and flushes it as if by calling os.put(os.widen('\n')) followed by os.flush().
+[Źródło](https://en.cppreference.com/w/cpp/io/manip/endl)
+
+---
+
+Jako, że domyślnie operacja `cin` czyści bufor wyjścia (wywołuje `cout.flush()`), jeśli naprzemiennie będziemy wczytywać i wypisywać rzeczy warto wyłączyć te funkcję: `cin.tie(nullptr)`.
+
+Należy jednak pamiętać, że wtedy rzeczy będą wypisywać się z opóźnieniem, dla zadanek to nie przeszkoda, ale nie nadaje się do programów interaktywnych.
+
+> Once std::cin is constructed, std::cin.tie() returns &std::cout, and likewise, std::wcin.tie() returns &std::wcout. This means that any formatted input operation on std::cin forces a call to std::cout.flush() if any characters are pending for output. 
+[Źródło](https://en.cppreference.com/w/cpp/io/cin)
+
+---
+
+## Stałe ##
+
+Zwykle wyróżnia się jedynie `hard-coded values`, czyli konkretne przypisane wartości. Wyróżnia się się np pisząc wszystko wielkimi literami lub jak tytuł:
+
+```c++
+int MAXN = 1e6; // wersja UPPER_CASE
+int MaxN = 1e6; // wersja stosowana w C#, tzw. TitleCase
+```
+
+Inne stałe zapisujemy normalnie, np stałe referencje:
+
+```c++
+void f(const vector<int> &vec) {}
+```
+
+---
+
+## Typedef ##
+
+`typedef` przypisuje nazwę alternatywną dla istniejącego typu:
+
+```c++
+typedef long long LL; // LL od teraz też oznacza long long
+typedef pair<int, pair<int, int> > PIPII;
+``` 
+
+---
+ 
 ## Notacja naukowa ##
 
 Notacja naukowa to zapis a***e***b, co oznacza `a * 10^b`.
