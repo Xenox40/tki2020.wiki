@@ -55,6 +55,44 @@ v.back() //ostatni element
 sort(v.begin(), v.end(), cmp); // cmp - tzw. komparator, funkcja zwracająca bool, nie obowiązkowa, jeśli typ vectora ma operator `<`
 ```
 
+### Iterowanie się po vectorze ###
+
+Są różne możliwości:
+
+1. Analogicznie jak z tablicą:
+
+```c++
+for(int i = 0;i < myvector.size();++i)
+{
+    cout << myvector[i] << "\n";
+}
+```
+
+2. Iteratorem - iterator to specyficzny obiekt pozwalający na dostęp do elementu i zarazem elementów sąsiednich
+
+```c++
+for (std::vector<int>::iterator it = myvector.begin() ; it != myvector.end(); ++it)
+    std::cout << *it << "\n";
+```
+Ta * jest ważna, bo iterator wskazuje na miejsce w pamięci, by dostać wartość trzeba użyć właśnie operatora *.
+
+3. Korzystając z możliwości c++11 i iteratorów:
+
+```c++
+for(int I : myvector)
+    cout << I << "\n";
+```
+Operator : (colon operator) oznacza tutaj przedział. Specjalnie napisałem tutaj I wielką literą, bo nie jest ono indeksem a samym elementem - a konkretniej jego kopią, jeśli chcemy zmienić element w vectorze musimy dodać *&* jak w przypadku funkcji by dostać referencje:
+
+```c++
+for(int &I : myvector)
+    cin >> I;
+```
+
+Jeśli byśmy nie zastosowali referencji, nasz vector nie zawierałby liczb z wejścia.
+
+---
+
 ## Kolejka piorytetowa ##
 
 ***WIĘKSZY/SILNIEJSZY MA ZAWSZE RACJĘ***
@@ -130,15 +168,10 @@ for(auto I : m)
 {
     cout << I.first << " " << I.second << "\n"; //tu nie trzeba gwiazdki :) 
 }
-
 ```
+**First** w tym przypadku oznacza klucz, a **second** oznacza wartość. Można też tak:
 
-**First** w tym przypadku oznacza klucz, a **second** oznacza wartość. Przykład:
-
-```c++
-m[5] = 1;
-```
-5 jest kluczem, 1 wartością
+Więcej: [cppreference](https://en.cppreference.com/w/cpp/language/range-for)
 
 ### Różne typy ###
 
