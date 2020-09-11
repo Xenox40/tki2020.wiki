@@ -169,7 +169,7 @@ for(auto I : m)
     cout << I.first << " " << I.second << "\n"; //tu nie trzeba gwiazdki :) 
 }
 ```
-**First** w tym przypadku oznacza klucz, a **second** oznacza wartość. Można też tak:
+**First** w tym przypadku oznacza klucz, a **second** oznacza wartość.
 
 Więcej: [cppreference](https://en.cppreference.com/w/cpp/language/range-for)
 
