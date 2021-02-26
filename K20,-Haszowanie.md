@@ -27,6 +27,10 @@ LL calcHash(string s) {
     return hash;
 }
 
+LL SubstringHash(int a, int b) {
+	return sufHash[a]-sufHash[b+1]*pwr27[b+1-a];
+}
+
 int main() {
     string w, s;
     cin >> w >> s;
